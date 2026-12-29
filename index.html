@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>Belváros</title>
+<meta name="description" content="Felfedezős játék telefonra: egy ködös kis város, ahol te vagy a polgármester.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#BFE3DD">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Belváros">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="icon" type="image/png" href="ikon-192.png">
+<style>
+@font-face{font-family:Nunito;font-weight:200 1000;font-display:swap;src:url(nunito-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Baloo 2';font-weight:700;font-display:swap;src:url(baloo-2-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Baloo 2';font-weight:800;font-display:swap;src:url(baloo-2-latin-800.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Nunito;font-weight:200 1000;font-display:swap;src:url(nunito-latin-ext.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF}
+@font-face{font-family:'Baloo 2';font-weight:700;font-display:swap;src:url(baloo-2-latin-ext-700.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF}
+@font-face{font-family:'Baloo 2';font-weight:800;font-display:swap;src:url(baloo-2-latin-ext-800.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF}
+</style>
+<style>
+:root{color-scheme:light;--ink:#17343A;--cream:#FFF8E8;--top:max(18px,env(safe-area-inset-top,0px));--bot:max(18px,env(safe-area-inset-bottom,0px))}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:#1F5C57;color:var(--ink);font:700 17px/1.38 Nunito,'Trebuchet MS',sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#app{position:relative;height:100%;max-width:480px;margin:0 auto;overflow:hidden;background:var(--cream)}
+[hidden]{display:none!important}
+h1,h2{margin:0;font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance}
+h1{font-size:31px}h1:focus{outline:none}p{margin:0}
+button,a{font:inherit;color:inherit;touch-action:manipulation}
+button{cursor:pointer;border:0}
+:focus-visible{outline:4px solid #17343A;outline-offset:3px}
+.kep{position:absolute;inset:0;display:flex;flex-direction:column;animation:be .3s ease}
+@keyframes be{from{opacity:0}}
+.szin{position:relative;flex:1 1 0;min-height:150px;overflow:hidden}.szin>svg{position:absolute;inset:0;width:100%;height:100%}
+.lap{position:relative;flex:none;max-height:74%;overflow-y:auto;margin-top:-26px;padding:22px 22px var(--bot);background:var(--cream);border-radius:30px 30px 0 0;display:flex;flex-direction:column;gap:13px}
+.kor{position:absolute;z-index:3;top:var(--top);width:56px;height:56px;padding:0;border-radius:28px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);display:grid;place-items:center}
+.bal{left:18px}.jobb{right:18px}
+.gomb{min-height:56px;width:100%;padding:8px 18px;border-radius:20px;background:#F4B63F;font-size:18px;font-weight:800;line-height:1.2;text-align:left}
+.fo{background:#17343A;color:var(--cream);border-radius:28px;text-align:center}
+.kerek{background:none;border:2px solid #2B7C8C;border-radius:28px;text-align:center;min-height:50px}
+.zold{background:#A9D5C6}.kek{background:#BFDCE6}.sarga{background:#F4B63F}.barack{background:#F6B89B}
+.szoveg{background:none;padding:6px 4px;min-height:44px;font-size:16px;font-weight:800;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;align-self:flex-start;width:auto}
+.kicsi{font-size:15px;line-height:1.35}
+.racs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.racs .gomb{min-height:66px;padding:8px 14px;font-size:17px}
+.lepes{display:flex;gap:8px}.lepes i{width:12px;height:12px;border-radius:6px;background:rgba(23,52,58,.3)}.lepes i.on{width:34px;background:var(--ink)}
+.hot{cursor:pointer}.hot:focus{outline:none}.hot:focus-visible{outline:4px solid #FFF8E8;outline-offset:2px}
+@media(max-height:620px){.lap{gap:9px;padding-top:16px}h1{font-size:27px}.gomb{min-height:50px}#malom .also{gap:6px}#malom #lelegzet{width:92px;height:92px}#malom #lelegzet span{width:80px;height:80px}#utas{min-height:48px;font-size:17px}#riado1,#ujra{gap:9px!important}#riado1 h1,#ujra h1{font-size:30px!important}#riado1 p,#ujra p{font-size:16px!important}#riado1 .kicsi,#ujra .kicsi{font-size:14px!important}#harangok{gap:5px!important}#harangok button{min-height:42px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="kod" viewBox="0 0 200 130"><g fill="#E3EFEA"><ellipse cx="62" cy="78" rx="60" ry="40"/><ellipse cx="136" cy="80" rx="62" ry="42"/><ellipse cx="100" cy="48" rx="54" ry="40"/></g><g fill="#F7FBF8"><ellipse cx="54" cy="66" rx="46" ry="30"/><ellipse cx="128" cy="64" rx="50" ry="32"/><ellipse cx="92" cy="40" rx="40" ry="28"/><ellipse cx="96" cy="86" rx="60" ry="24"/></g></symbol>
+<symbol id="harang" viewBox="0 0 32 32"><path d="M16 4C9 4 9 12 8 18C7.500 21 5 22 5 25H27C27 22 24.500 21 24 18C23 12 23 4 16 4Z" fill="#C84E30"/><circle cx="16" cy="28" r="3" fill="#7E2C18"/></symbol>
+<symbol id="nyil" viewBox="0 0 24 24"><path d="M15 5L8 12L15 19" fill="none" stroke="#17343A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="bimbam" viewBox="0 0 200 250"><path d="M80 222V240H68M120 222V240H132M42 160L30 180M158 160L170 180" stroke="#17343A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="100" cy="166" r="62" fill="#2B8C86"/><path d="M128 111A62 62 0 0 1 118 225A74 74 0 0 0 128 111Z" fill="#1F6F6A"/><circle cx="100" cy="24" r="9" fill="none" stroke="#B8741C" stroke-width="6"/><path d="M100 32C64 32 62 66 58 92C55 106 44 110 40 122H160C156 110 145 106 142 92C138 66 136 32 100 32Z" fill="#F4B63F"/><path d="M116 35C134 44 136 70 142 92C145 106 156 110 160 122H134C126 96 128 60 116 35Z" fill="#DA962C"/><path d="M74 58C71 66 70 78 69 88" stroke="#FFE3A0" stroke-width="7" stroke-linecap="round" fill="none"/><rect x="34" y="118" width="132" height="12" rx="6" fill="#B8741C"/><circle cx="80" cy="156" r="15" fill="#fff"/><circle cx="120" cy="156" r="15" fill="#fff"/><circle cx="82" cy="158" r="7" fill="#17343A"/><circle cx="118" cy="158" r="7" fill="#17343A"/><path d="M88 187Q100 197 112 187" fill="none" stroke="#17343A" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="szusz" viewBox="0 0 210 270"><path d="M70 250V262H56M136 250V262H150" stroke="#17343A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M104 50C62 50 56 96 44 144C30 204 44 252 104 252C164 252 178 204 164 144C152 96 146 50 104 50Z" fill="#F4F8FA"/><path d="M134 66C150 90 154 116 164 144C178 204 164 252 104 252C150 240 152 190 146 144C142 110 142 88 134 66Z" fill="#D5E2EA"/><path d="M60 176H148L152 236C130 256 78 256 56 236Z" fill="#F4B63F"/><path d="M60 176L70 128M148 176L138 128" stroke="#DA962C" stroke-width="7" stroke-linecap="round"/><path d="M58 54C40 30 66 10 84 20C94 2 122 4 128 20C148 12 168 34 150 54Z" fill="#fff"/><rect x="56" y="48" width="96" height="16" rx="8" fill="#2B7C8C"/><path d="M72 98Q82 106 92 98M116 98Q126 106 136 98" stroke="#17343A" stroke-width="5" stroke-linecap="round" fill="none"/><ellipse cx="70" cy="116" rx="9" ry="6" fill="#F6B89B"/><ellipse cx="138" cy="116" rx="9" ry="6" fill="#F6B89B"/><path d="M92 122Q104 132 116 122" stroke="#17343A" stroke-width="5" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="mileszha" viewBox="0 0 140 200"><path d="M52 168L46 194H36M90 168L96 194H106" stroke="#17343A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g stroke="#C84E30" stroke-width="2" fill="#FFFDF6"><rect x="22" y="26" width="38" height="50" rx="3" transform="rotate(-16 41 51)"/><rect x="80" y="24" width="38" height="50" rx="3" transform="rotate(15 99 49)"/><rect x="50" y="12" width="40" height="60" rx="3"/></g><path d="M58 26H82M58 36H78" stroke="#8FB9BF" stroke-width="3" stroke-linecap="round"/><path d="M20 66H120L126 150Q126 176 100 176H40Q14 176 14 150Z" fill="#2B7C8C"/><path d="M100 66H120L126 150Q126 176 100 176H84Q108 170 106 146Z" fill="#1F5F6D"/><rect x="12" y="58" width="116" height="16" rx="8" fill="#F4B63F"/><circle cx="52" cy="108" r="15" fill="#fff"/><circle cx="88" cy="108" r="15" fill="#fff"/><circle cx="56" cy="108" r="6" fill="#17343A"/><circle cx="92" cy="108" r="6" fill="#17343A"/><path d="M38 88L54 84M86 84L102 88" stroke="#17343A" stroke-width="4" stroke-linecap="round"/><path d="M60 136Q71 144 82 136" stroke="#17343A" stroke-width="5" stroke-linecap="round" fill="none"/></symbol>
+</svg>
+<div id="app">
+
+<style>
+#intro .szin{background:#BFE3DD}#intro .szin svg{transition:opacity .3s}
+#intro h1{font-size:30px}#intro .lap{min-height:44%;justify-content:space-between}
+#intro .sor{display:flex;align-items:center;justify-content:space-between;gap:12px}#intro .sor .fo{width:auto;padding:0 28px}
+</style>
+<section class="kep" id="intro" hidden>
+<div class="szin">
+<svg data-i="0" viewBox="0 0 390 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="390" height="380" fill="#BFE3DD"/><circle cx="300" cy="110" r="40" fill="#FFF6DD"/><path d="M0 250C80 190 160 220 220 214C290 206 340 220 390 200V380H0Z" fill="#62AA94"/><path d="M168 130L198 82L228 130Z" fill="#C84E30"/><rect x="173" y="130" width="50" height="40" fill="#FFF3D9"/><path d="M177 170H219L225 290H171Z" fill="#F0896A"/><path d="M204 170H219L225 290H208Z" fill="#D86F50"/><path d="M184 290V266A14 14 0 0 1 212 266V290Z" fill="#7E2C18"/><path d="M46 226L92 190L138 226Z" fill="#2B7C8C"/><rect x="56" y="226" width="72" height="70" fill="#FFF3D9"/><path d="M80 296V270A12 12 0 0 1 104 270V296Z" fill="#7E2C18"/><path d="M276 296L286 204H312L322 296Z" fill="#FFF3D9"/><g fill="#FFFDF6" stroke="#2B7C8C" stroke-width="2" transform="rotate(20 299 200)"><rect x="295" y="144" width="14" height="46" rx="3"/><rect x="289" y="210" width="14" height="46" rx="3"/><rect x="309" y="196" width="46" height="14" rx="3"/><rect x="243" y="190" width="46" height="14" rx="3"/></g><path d="M0 312C90 270 260 280 390 300V380H0Z" fill="#2F7F73"/><use href="#kod" x="-40" y="250" width="190" height="124"/><use href="#kod" x="250" y="260" width="190" height="124"/></svg>
+<svg data-i="1" viewBox="0 0 390 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="390" height="380" fill="#BFE3DD"/><path d="M0 300C90 260 260 270 390 290V380H0Z" fill="#8CC9B6"/><use href="#bimbam" x="80" y="56" width="230" height="288"/></svg>
+<svg data-i="2" viewBox="0 0 390 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="390" height="380" fill="#F6C75E"/><g fill="none" stroke="#FBE7B4" stroke-width="12" stroke-linecap="round"><path d="M66 120Q36 190 66 260M324 120Q354 190 324 260M36 90Q-8 190 36 290M354 90Q398 190 354 290"/></g><use href="#bimbam" x="80" y="56" width="230" height="288"/></svg>
+<svg data-i="3" viewBox="0 -70 390 450" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M60 380V170A135 135 0 0 1 330 170V380Z" fill="#FFE3BF"/><path d="M60 290C130 260 220 276 330 256V380H60Z" fill="#8CC9B6"/><path d="M195 36V380M60 200H330" stroke="#FFF8E8" stroke-width="8"/><use href="#szusz" x="16" y="166" width="150" height="193"/><use href="#bimbam" x="122" y="176" width="146" height="182"/><use href="#mileszha" x="256" y="194" width="118" height="168"/><rect y="318" width="390" height="62" fill="#A86E28"/><rect y="312" width="390" height="18" rx="4" fill="#C98A3A"/></svg>
+<button class="kor jobb" id="ugrik" style="width:auto;padding:0 18px;font-size:16px;font-weight:800">Átugrom</button>
+</div>
+<div class="lap"><div><h1 tabindex="-1" id="iCim"></h1><p id="iSzoveg" style="margin-top:8px;font-size:18px"></p></div>
+<div class="sor"><div class="lepes" id="iPont"></div><button class="gomb fo" id="iTovabb">Tovább</button></div></div>
+</section>
+
+<style>
+#terkep{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#1F5C57}#terkep>svg{display:block;width:100%;height:auto}
+#varos header{position:absolute;z-index:2;left:22px;top:var(--top);right:90px;pointer-events:none}#varos h1{font-size:38px;line-height:1}#varos header p{margin-top:4px}
+#uzenet{position:absolute;z-index:3;left:18px;right:18px;bottom:var(--bot);display:flex;gap:10px;align-items:center;padding:9px 9px 9px 18px;border-radius:26px;background:var(--cream);font-size:16px;line-height:1.3}#uzenet p{flex:1}
+#uzenet button{flex:none;width:44px;height:44px;border-radius:22px;background:#EFE6D0;font:800 22px/1 'Baloo 2',sans-serif}
+.felho{transition:opacity .9s ease,transform .9s ease}.felho.el{opacity:0;transform:translateX(var(--el));pointer-events:none}
+.nev{transition:opacity .9s ease}.forog{transform-box:fill-box;transform-origin:center;animation:forog 18s linear infinite}@keyframes forog{to{transform:rotate(360deg)}}
+.leng{transform-origin:195px 262px;animation:leng 1.7s ease-in-out infinite}@keyframes leng{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.mozog{transition:transform 1.4s ease-in-out}.este-csak{display:none}body.este .este-csak{display:inline}body.este #varos header{color:#FFF8E8}
+</style>
+<section class="kep" id="varos" hidden>
+<button class="kor jobb" data-riado aria-label="Riadógomb"><svg width="32" height="32" aria-hidden="true"><use href="#harang"/></svg></button>
+<div id="terkep"><header><h1 tabindex="-1">Belváros</h1><p id="koszon">Szia, polgármester!</p></header><svg viewBox="0 0 390 1240" role="group" aria-label="A város térképe">
+<defs><linearGradient id="eg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3DD"/><stop offset="1" stop-color="#FFE3BF"/></linearGradient><linearGradient id="egEste" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D4B5C"/><stop offset="1" stop-color="#E39A78"/></linearGradient><linearGradient id="viz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FD0DA"/><stop offset="1" stop-color="#4FA3B5"/></linearGradient></defs>
+<rect width="390" height="460" fill="url(#eg)"/><rect class="este-csak" width="390" height="460" fill="url(#egEste)"/>
+<g class="este-csak" fill="#FFF6DD"><circle cx="250" cy="150" r="2"/><circle cx="330" cy="196" r="2.500"/><circle cx="150" cy="176" r="2"/><circle cx="290" cy="226" r="1.800"/><circle cx="30" cy="150" r="2"/><circle cx="366" cy="140" r="2"/></g>
+<g class="hot" role="button" tabindex="0" data-titok="nap" aria-label="A nap vagy a hold az égen"><circle cx="78" cy="214" r="40" fill="#FFF6DD"/><path id="napArc" d="M64 210H72M84 210H92M70 226Q78 231 86 226" stroke="#E0A44E" stroke-width="3.500" stroke-linecap="round" fill="none"/></g>
+<path d="M0 350C50 300 96 318 140 340C190 300 250 292 300 322C340 306 368 312 390 326V520H0Z" fill="#A9D5C6"/>
+<path d="M0 440C60 392 130 400 196 412C262 388 330 392 390 416V640H0Z" fill="#62AA94"/>
+<path d="M0 540C80 500 180 520 250 506C310 496 360 506 390 520V760H0Z" fill="#2F7F73"/>
+<path d="M0 578C110 556 260 560 390 578" fill="none" stroke="#1F5C57" stroke-width="8"/><path d="M0 578C110 556 260 560 390 578" fill="none" stroke="#F6D9A6" stroke-width="2" stroke-dasharray="6 8"/>
+<path d="M0 716C90 700 170 716 240 712C300 708 350 700 390 706V930H0Z" fill="url(#viz)"/>
+<path d="M0 700C70 686 130 694 172 712C196 724 190 744 158 752C100 764 40 758 0 762Z" fill="#1F5C57"/>
+<path d="M230 742H270M320 850H366M40 800H86M210 868H250" stroke="#D5F0F2" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+<path d="M0 908C70 884 150 892 210 904C270 916 340 896 390 890V1240H0Z" fill="#2F7F73"/><path d="M0 1080C90 1050 260 1060 390 1086V1240H0Z" fill="#1F5C57"/>
+<g fill="#C98A3A" stroke="#7E2C18" stroke-width="1.500"><rect x="104" y="752" width="44" height="12" rx="3"/><rect x="104" y="770" width="44" height="12" rx="3"/><rect x="104" y="788" width="44" height="12" rx="3"/><g fill="none" stroke-dasharray="4 4" stroke="#17464A"><rect x="104" y="806" width="44" height="12" rx="3"/><rect x="104" y="824" width="44" height="12" rx="3"/><rect x="104" y="842" width="44" height="12" rx="3"/><rect x="104" y="860" width="44" height="12" rx="3"/><rect x="104" y="878" width="44" height="12" rx="3"/></g></g>
+<g class="hot" role="button" tabindex="0" data-titok="kacsa" aria-label="Kacsa a folyón"><rect x="236" y="770" width="100" height="70" fill="transparent"/><g class="mozog" id="kacsa"><path d="M252 812C252 834 306 836 314 808C304 812 296 806 290 804C276 800 252 798 252 812Z" fill="#FFF8E8"/><circle cx="270" cy="794" r="13" fill="#FFF8E8"/><path d="M259 794L244 798L259 801Z" fill="#F4B63F"/><circle cx="266" cy="791" r="2.200" fill="#17343A"/></g></g>
+<g><path d="M296 1010V900M284 1010V912M284 1010L296 990M284 990L296 970M284 970L296 950M284 950L296 930" stroke="#F4B63F" stroke-width="5" stroke-linecap="round"/><g class="hot" role="button" tabindex="0" data-titok="daru" aria-label="Építődaru"><rect x="190" y="884" width="140" height="80" fill="transparent"/><g class="mozog" id="daru"><path d="M210 908H330" stroke="#F4B63F" stroke-width="9" stroke-linecap="round"/><path d="M226 910V946" stroke="#17343A" stroke-width="3"/><rect x="211" y="946" width="30" height="13" rx="3" fill="#C84E30"/><rect x="318" y="902" width="20" height="24" rx="3" fill="#17343A"/></g></g></g>
+<rect x="52" y="972" width="6" height="66" fill="#7E2C18"/><rect x="176" y="972" width="6" height="66" fill="#7E2C18"/><rect x="32" y="944" width="170" height="60" rx="8" fill="#F0C27E" stroke="#7E2C18" stroke-width="3"/><text x="117" y="969" text-anchor="middle" font-family="'Baloo 2',Nunito,sans-serif" font-weight="800" font-size="19" fill="#17343A">Itt még</text><text x="117" y="991" text-anchor="middle" font-family="'Baloo 2',Nunito,sans-serif" font-weight="800" font-size="19" fill="#17343A">építkeznek</text>
+<g><path d="M60 1150V1120M330 1160V1126M200 1140V1112" stroke="#7E2C18" stroke-width="7"/><circle cx="60" cy="1098" r="28" fill="#62AA94"/><circle cx="330" cy="1102" r="32" fill="#62AA94"/><circle cx="200" cy="1092" r="26" fill="#62AA94"/></g>
+
+<g class="hot" role="link" tabindex="0" data-hely="torony" aria-label="Harangtorony"><rect x="150" y="206" width="92" height="266" fill="transparent"/><path d="M164 256L195 208L226 256Z" fill="#C84E30"/><path d="M195 208L226 256H204Z" fill="#A93D22"/><rect x="170" y="256" width="50" height="46" fill="#FFF3D9"/><rect x="206" y="256" width="14" height="46" fill="#EBD4A8"/><rect x="164" y="298" width="62" height="9" rx="3" fill="#A93D22"/><path d="M174 307H216L222 440H168Z" fill="#F0896A"/><path d="M203 307H216L222 440H206Z" fill="#D86F50"/><rect x="183" y="326" width="13" height="20" rx="6.500" fill="#FFE9A8"/><rect x="183" y="366" width="13" height="20" rx="6.500" fill="#FFE9A8"/><path d="M181 440V416A14 14 0 0 1 209 416V440Z" fill="#7E2C18"/><g class="leng"><path d="M195 260C184 260 184 274 182 284C181 288 178 290 177 293H213C212 290 209 288 208 284C206 274 206 260 195 260Z" fill="#F4B63F"/><circle cx="195" cy="296" r="4" fill="#B8741C"/><circle cx="190" cy="279" r="2.400" fill="#17343A"/><circle cx="200" cy="279" r="2.400" fill="#17343A"/></g></g>
+<g class="hot" role="link" tabindex="0" data-hely="malom" aria-label="Szélmalom"><rect x="262" y="262" width="110" height="206" fill="transparent"/><path d="M294 434L304 330H330L340 434Z" fill="#FFF3D9"/><path d="M320 330H330L340 434H322Z" fill="#EBD4A8"/><path d="M298 332C300 306 334 306 336 332Z" fill="#2B7C8C"/><path d="M308 434V414A9 9 0 0 1 326 414V434Z" fill="#7E2C18"/><rect x="312" y="360" width="11" height="16" rx="5.500" fill="#FFD36B"/><g class="forog" fill="#FFFDF6" stroke="#2B7C8C" stroke-width="2"><rect x="313" y="262" width="16" height="50" rx="3"/><rect x="305" y="332" width="16" height="50" rx="3"/><rect x="327" y="318" width="50" height="16" rx="3"/><rect x="257" y="310" width="50" height="16" rx="3"/><circle cx="317" cy="322" r="7" fill="#2B7C8C"/></g></g>
+<g class="hot" role="link" tabindex="0" data-hely="posta" aria-label="Posta"><rect x="26" y="404" width="104" height="152" fill="transparent"/><path d="M28 446L78 406L128 446Z" fill="#2B7C8C"/><path d="M78 406L128 446H92Z" fill="#1F5F6D"/><rect x="38" y="446" width="80" height="78" fill="#FFF3D9"/><rect x="98" y="446" width="20" height="78" fill="#EBD4A8"/><rect x="54" y="456" width="36" height="24" rx="3" fill="#fff" stroke="#C84E30" stroke-width="2.500"/><path d="M55 458L72 471L89 458" fill="none" stroke="#C84E30" stroke-width="2.500"/><path d="M62 524V500A10 10 0 0 1 82 500V524Z" fill="#7E2C18"/></g>
+<g class="hot" role="button" tabindex="0" data-titok="ajto" aria-label="Kerek ajtó a domboldalban"><circle cx="76" cy="646" r="38" fill="#17464A"/><circle cx="76" cy="646" r="31" fill="#C98A3A"/><path d="M76 615A31 31 0 0 1 76 677A40 40 0 0 0 76 615Z" fill="#A86E28"/><circle cx="76" cy="646" r="12" fill="#FFE9A8"/><path id="kerek" class="mozog" style="transform-origin:76px 646px" d="M76 634V658M64 646H88" stroke="#8A581C" stroke-width="3"/><g fill="#6F4412"><circle cx="76" cy="621" r="2.500"/><circle cx="101" cy="646" r="2.500"/><circle cx="51" cy="646" r="2.500"/><circle cx="76" cy="671" r="2.500"/></g></g>
+<g class="hot" role="button" tabindex="0" data-titok="villamos" aria-label="Villamos"><rect x="196" y="522" width="100" height="64" fill="transparent"/><g class="mozog" id="villamos"><path d="M232 540L244 526L256 540" fill="none" stroke="#17343A" stroke-width="2.500"/><rect x="206" y="540" width="80" height="34" rx="10" fill="#F4B63F"/><rect x="206" y="560" width="80" height="14" rx="6" fill="#C84E30"/><g fill="#EAF7F5"><rect x="214" y="546" width="16" height="12" rx="3"/><rect x="238" y="546" width="16" height="12" rx="3"/><rect x="262" y="546" width="16" height="12" rx="3"/></g><circle cx="222" cy="576" r="5.500" fill="#17343A"/><circle cx="270" cy="576" r="5.500" fill="#17343A"/></g></g>
+<rect class="este-csak" width="390" height="1240" fill="#12303F" opacity=".42" pointer-events="none"/>
+<g class="este-csak" fill="#FFD98A" pointer-events="none"><rect x="183" y="326" width="13" height="20" rx="6.500"/><rect x="183" y="366" width="13" height="20" rx="6.500"/><rect x="312" y="360" width="11" height="16" rx="5.500"/></g>
+<g class="hot" role="button" tabindex="0" data-titok="macska" aria-label="Macska a tetőn"><rect x="88" y="388" width="56" height="48" fill="transparent"/><path d="M104 430C102 416 108 412 114 412L116 404L122 409L128 404L129 414C130 420 126 422 124 423C126 426 126 429 125 431Z" fill="#17343A"/><path class="mozog" id="farok" style="transform-origin:104px 428px" d="M104 430C96 430 96 418 101 416" fill="none" stroke="#17343A" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="414" r="1.800" fill="#FFD36B"/><circle cx="125" cy="414" r="1.800" fill="#FFD36B"/></g>
+<g id="lampak"></g>
+<g font-family="Nunito,sans-serif" font-weight="800" font-size="15" text-anchor="middle" pointer-events="none"><g class="nev" data-nev-hely="torony"><rect x="137" y="444" width="116" height="26" rx="13" fill="#FFF8E8"/><text x="195" y="462" fill="#17343A">Harangtorony</text></g><g class="nev" data-nev-hely="malom"><rect x="270" y="440" width="94" height="26" rx="13" fill="#FFF8E8"/><text x="317" y="458" fill="#17343A">Szélmalom</text></g><g class="nev" data-nev-hely="posta"><rect x="47" y="528" width="62" height="26" rx="13" fill="#FFF8E8"/><text x="78" y="546" fill="#17343A">Posta</text></g></g>
+<g id="kodok"></g>
+</svg></div>
+<div id="uzenet"><p aria-live="polite"></p><button data-magyaraz="varos" aria-label="Mit jelent ez a város?">?</button></div>
+</section>
+
+<style>
+#torony .szin{background:#BFE3DD}#szintek{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}#szintek button{height:54px;border-radius:18px;background:#EFE6D0;font:800 25px/1 'Baloo 2',sans-serif}
+#okok{display:flex;flex-wrap:wrap;gap:8px}#okok button{min-height:44px;padding:6px 14px;border:2px solid #2B7C8C;border-radius:22px;background:none;font-size:16px}#okok [aria-pressed=true]{background:#1F5C6B;color:#fff;border-color:#1F5C6B}
+#sapka{transform-origin:100px 40px;animation:leng2 1.4s ease-in-out infinite}@keyframes leng2{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}#bTest{transform-origin:100px 250px;transition:transform .35s ease}
+</style>
+<section class="kep" id="torony" hidden>
+<div class="szin"><svg viewBox="0 0 390 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 300C60 266 130 280 200 270C270 260 330 270 390 290V380H0Z" fill="#8CC9B6"/><ellipse cx="60" cy="120" rx="46" ry="14" fill="#E3F3EF"/><ellipse cx="338" cy="96" rx="40" ry="12" fill="#E3F3EF"/><path d="M36 66L195 0L354 66Z" fill="#C84E30"/><path d="M195 0L354 66H232Z" fill="#A93D22"/><rect x="60" y="66" width="20" height="260" fill="#FFF3D9"/><rect x="310" y="66" width="20" height="260" fill="#EBD4A8"/><rect x="36" y="322" width="318" height="26" rx="6" fill="#A93D22"/><rect x="50" y="348" width="290" height="40" fill="#F0896A"/>
+<g transform="translate(95 74)"><g id="bTest"><path id="bKar" d="" stroke="#17343A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="100" cy="166" r="62" fill="#2B8C86"/><path d="M128 111A62 62 0 0 1 118 225A74 74 0 0 0 128 111Z" fill="#1F6F6A"/><g id="sapka"><circle cx="100" cy="24" r="9" fill="none" stroke="#B8741C" stroke-width="6"/><path d="M100 32C64 32 62 66 58 92C55 106 44 110 40 122H160C156 110 145 106 142 92C138 66 136 32 100 32Z" fill="#F4B63F"/><path d="M116 35C134 44 136 70 142 92C145 106 156 110 160 122H134C126 96 128 60 116 35Z" fill="#DA962C"/><path d="M74 58C71 66 70 78 69 88" stroke="#FFE3A0" stroke-width="7" stroke-linecap="round" fill="none"/><rect x="34" y="118" width="132" height="12" rx="6" fill="#B8741C"/></g><circle cx="80" cy="156" r="15" fill="#fff"/><circle cx="120" cy="156" r="15" fill="#fff"/><circle id="bP1" cx="82" cy="158" r="6" fill="#17343A"/><circle id="bP2" cx="118" cy="158" r="6" fill="#17343A"/><path id="bSzaj" d="" stroke="#17343A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg>
+<button class="kor bal" data-megy="varos" aria-label="Vissza a városba"><svg width="28" height="28" aria-hidden="true"><use href="#nyil"/></svg></button><button class="kor jobb" data-riado aria-label="Riadógomb"><svg width="32" height="32" aria-hidden="true"><use href="#harang"/></svg></button></div>
+<div class="lap"><div><h1 tabindex="-1">Milyen hangos most <span data-nev="bimbam">Bimbam</span>?</h1><p id="szintSzoveg" aria-live="polite" style="margin-top:6px"></p></div>
+<div id="szintek"></div><p style="font-weight:800">Mire riasztott?</p><div id="okok"></div><p id="okSzoveg" class="kicsi" aria-live="polite" hidden></p>
+<button class="gomb fo" id="tMalom" hidden>Jöhet <span data-nev="szusz">Szusz</span></button>
+<button class="gomb szoveg" data-magyaraz="torony">Mit jelent ez?</button></div>
+</section>
+
+<style>
+#malom{background:#62AA94}#malom .szin{background:#CDE6EE}#malom h1{font-size:30px}
+#malom .also{flex:none;padding:10px 22px var(--bot);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+#utas{min-height:52px;display:grid;place-items:center;font-size:19px;line-height:1.3;font-weight:800}
+#lelegzet{width:112px;height:112px;padding:0;border-radius:56px;background:var(--cream);display:grid;place-items:center;touch-action:none}#lelegzet span{width:98px;height:98px;border-radius:49px;background:#2B7C8C;transform:scale(.5);transition:transform 6s ease-in-out}#lelegzet.be span{transform:scale(1);transition-duration:4s}
+#mPont{display:flex;gap:10px}#mPont i{width:15px;height:15px;border-radius:8px;background:var(--cream)}#mPont i.on{background:var(--ink)}#malom .lepes{position:absolute;right:24px;top:calc(var(--top) + 22px)}#malom .halvany{background:rgba(255,248,232,.75);color:var(--ink)}
+</style>
+<section class="kep" id="malom" hidden>
+<div class="szin"><svg viewBox="0 0 390 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 400C70 360 150 376 220 370C290 364 340 376 390 362V460H0Z" fill="#8CC9B6"/><path d="M0 452C90 418 200 436 390 418V462H0Z" fill="#62AA94"/><path d="M250 434L270 194H332L352 434Z" fill="#FFF3D9"/><path d="M308 194H332L352 434H314Z" fill="#EBD4A8"/><path d="M260 198C262 146 340 146 342 198Z" fill="#2B7C8C"/><path d="M282 434V390A19 19 0 0 1 320 390V434Z" fill="#7E2C18"/><rect x="290" y="254" width="22" height="32" rx="11" fill="#FFD36B"/><g id="lapat" transform="rotate(12 301 176)"><g fill="#FFFDF6" stroke="#2B7C8C" stroke-width="3"><rect x="296" y="60" width="28" height="98" rx="5"/><rect x="278" y="194" width="28" height="98" rx="5"/><rect x="319" y="171" width="98" height="28" rx="5"/><rect x="185" y="153" width="98" height="28" rx="5"/></g><circle cx="301" cy="176" r="14" fill="#2B7C8C"/></g><use href="#szusz" x="10" y="186" width="200" height="257"/></svg>
+<button class="kor bal" data-megy="varos" aria-label="Vissza a városba"><svg width="28" height="28" aria-hidden="true"><use href="#nyil"/></svg></button>
+<button class="kor jobb" data-riado id="mRiado" aria-label="Riadógomb"><svg width="32" height="32" aria-hidden="true"><use href="#harang"/></svg></button><div class="lepes" id="mLepes" role="img" aria-label="Második lépés a háromból"><i></i><i class="on"></i><i></i></div>
+</div>
+<div class="also"><h1 tabindex="-1">Megvárjuk együtt.</h1><p id="utas" aria-live="polite"></p><button id="lelegzet" aria-label="Tartsd nyomva, amíg beszívod a levegőt, és engedd el, amikor kifújod"><span></span></button><div id="mPont" role="img"></div>
+<button class="gomb fo" id="mTovabb"></button><p class="kicsi" id="mBaj">Ha tényleg rosszul vagy, vagy nagy a baj, szólj rögtön egy felnőttnek.</p><button class="gomb szoveg" id="mMit" data-magyaraz="malom" style="align-self:center">Mit jelent ez?</button></div>
+</section>
+
+<style>
+#posta .szin{background:#F6B89B}#level{position:absolute;z-index:1;left:40%;right:20px;bottom:44px;min-height:120px;max-height:62%;overflow:auto;padding:14px 16px;background:#FFFDF6;border-radius:6px;transform:rotate(-2deg);transition:transform .45s ease,opacity .45s ease}#level.megy{transform:translate(60px,90px) rotate(14deg) scale(.4);opacity:0}
+#level small{display:block;font-size:15px;color:#A93D22}#level b{display:block;font:700 22px/1.15 'Baloo 2',Nunito,sans-serif;overflow-wrap:anywhere}
+#posta textarea{width:100%;padding:12px 14px;border:2px solid #2B7C8C;border-radius:16px;background:#fff;color:var(--ink);font:700 18px/1.35 Nunito,sans-serif;resize:none;-webkit-user-select:text;user-select:text}#posta label{font-size:18px;font-weight:800}
+</style>
+<section class="kep" id="posta" hidden>
+<div class="szin"><svg viewBox="0 -70 390 450" preserveAspectRatio="xMinYMax slice" aria-hidden="true"><g fill="#EFA583"><rect x="24" y="60" width="342" height="8" rx="4"/><rect x="24" y="116" width="342" height="8" rx="4"/></g><g fill="#FFF8E8"><rect x="44" y="38" width="34" height="22" rx="2"/><rect x="270" y="36" width="36" height="24" rx="2"/><rect x="58" y="96" width="32" height="20" rx="2"/><rect x="226" y="94" width="34" height="22" rx="2"/><rect x="306" y="92" width="36" height="24" rx="2"/></g><g stroke="#C84E30" stroke-width="2" fill="none"><path d="M44 40L61 51L78 40M270 38L288 50L306 38M58 98L74 108L90 98M226 96L243 107L260 96M306 94L324 106L342 94"/></g><rect y="332" width="390" height="48" fill="#A93D22"/><rect y="324" width="390" height="14" rx="5" fill="#C84E30"/><use href="#mileszha" x="12" y="130" width="140" height="200"/></svg>
+<div id="level" hidden><small>Mi lesz, ha…</small><b></b></div>
+<button class="kor bal" data-megy="varos" aria-label="Vissza a városba"><svg width="28" height="28" aria-hidden="true"><use href="#nyil"/></svg></button><button class="kor jobb" data-riado aria-label="Riadógomb"><svg width="32" height="32" aria-hidden="true"><use href="#harang"/></svg></button></div>
+<div class="lap"><div><h1 tabindex="-1" id="pCim">Posta</h1><p id="pSzoveg" aria-live="polite" style="margin-top:6px"></p></div>
+<div id="pUres" style="display:grid;gap:9px"><button class="gomb sarga" id="pHoz">Hozz egy fura levelet!</button><button class="gomb kek" id="pIr">Írok egy saját levelet</button><button class="gomb zold" id="pPolc" hidden></button></div>
+<div id="pValogat" class="racs" hidden><button class="gomb sarga" data-hova="ma">Ma teszek vele valamit</button><button class="gomb zold" data-hova="holnap">Holnapig várhat</button><button class="gomb kek" data-hova="felnott">Ez a felnőttek dolga</button><button class="gomb barack" data-hova="gondolat">Ez csak egy gondolat</button></div>
+<div id="pIras" hidden style="display:grid;gap:10px"><label for="sajat">Mi lesz, ha…</label><textarea id="sajat" rows="3" maxlength="120"></textarea><p class="kicsi">A leveled ezen a telefonon marad. Ha nagy a baj, ne itt írd le, szólj rögtön egy felnőttnek.</p><button class="gomb fo" id="pFelad">Odaadom a postásnak</button><button class="gomb kerek" id="pMegse">Inkább nem írok</button></div>
+<div id="pNehez" hidden style="display:grid;gap:9px"><button class="gomb fo" id="pBaj">Kihez fordulhatok?</button><button class="gomb kerek" id="pMutattam">Megmutattam valakinek</button></div>
+<button class="gomb szoveg" data-magyaraz="posta">Mit jelent ez?</button></div>
+</section>
+
+<style>
+#riado1,#ujra{background:#F6C75E;padding:var(--top) 22px var(--bot);gap:14px;overflow-y:auto}#riado1 .fej{display:flex;align-items:center;justify-content:space-between;flex:none}#riado1 .kor,#ujra .kor{position:static;flex:none}
+#riado1 h1,#ujra h1{font-size:38px;line-height:1}#harangok{flex:1;display:flex;flex-direction:column;gap:7px}#harangok button{flex:1;min-height:50px;display:flex;align-items:center;gap:12px;padding:0 16px 0 8px;border-radius:20px;background:rgba(255,248,232,.6);font-size:19px;font-weight:800;text-align:left}#harangok span{width:60px;display:grid;place-items:center}#harangok [aria-pressed=true]{background:var(--ink);color:var(--cream)}
+#riado1>*,#ujra>*{flex-shrink:0}#riado1 #harangok{flex-shrink:1}
+</style>
+<section class="kep" id="riado1" hidden>
+<div class="fej"><button class="kor" data-megy="varos" aria-label="Vissza a városba"><svg width="28" height="28" aria-hidden="true"><use href="#nyil"/></svg></button><div class="lepes" role="img" aria-label="Első lépés a háromból"><i class="on"></i><i></i><i></i></div></div>
+<div><h1 tabindex="-1">Milyen hangos most?</h1><p style="margin-top:8px;font-size:18px">Koppints arra a harangra, amelyik olyan, mint <span data-nev="bimbam">Bimbam</span> most.</p></div>
+<div id="harangok"></div><button class="gomb fo" id="rTovabb">Jöhet <span data-nev="szusz">Szusz</span></button>
+<p class="kicsi" style="text-align:center">Ha tényleg rosszul vagy, vagy nagy a baj, szólj rögtön egy felnőttnek. <button data-magyaraz="baj" style="background:none;padding:4px 0;text-decoration:underline;text-underline-offset:3px;font-weight:800">Nincs itt felnőtt?</button></p>
+</section>
+
+<section class="kep" id="ujra" hidden>
+<button class="kor" data-megy="varos" aria-label="Vissza a városba"><svg width="28" height="28" aria-hidden="true"><use href="#nyil"/></svg></button>
+<div style="flex:1 1 60px;min-height:60px;position:relative"><svg viewBox="0 0 210 270" width="100%" height="100%" style="position:absolute;inset:0" aria-hidden="true"><use href="#szusz"/></svg></div>
+<div><h1 tabindex="-1">Nemrég jártál itt.</h1><p style="margin-top:8px;font-size:18px">Nem kell mindent elölről kezdeni. A harang magától is halkul, csak idő kell hozzá.</p></div>
+<div style="display:grid;gap:9px"><button class="gomb fo" data-megy="varos">Visszamegyek ahhoz, amit csináltam</button><button class="gomb" style="background:#FFF8E8" data-megy="kartya">Odamegyek egy felnőtthöz</button><button class="gomb kerek" id="uLelegzet">Lélegzünk még ötöt</button></div>
+<p class="kicsi" style="text-align:center">Ha tényleg rosszul vagy, vagy nagy a baj, szólj rögtön egy felnőttnek. <button data-magyaraz="baj" style="background:none;padding:4px 0;text-decoration:underline;text-underline-offset:3px;font-weight:800">Nincs itt felnőtt?</button></p>
+</section>
+
+<style>#dontes .szin{background:#BFE3DD}#dontes .lepes{position:absolute;right:24px;top:calc(var(--top) + 22px)}</style>
+<section class="kep" id="dontes" hidden>
+<div class="szin"><svg viewBox="0 -70 390 450" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M60 380V170A135 135 0 0 1 330 170V380Z" fill="#FFE3BF"/><path d="M60 290C130 260 220 276 330 256V380H60Z" fill="#8CC9B6"/><path d="M195 36V380M60 200H330" stroke="#FFF8E8" stroke-width="8"/><use href="#szusz" x="16" y="166" width="150" height="193"/><use href="#bimbam" x="122" y="176" width="146" height="182"/><use href="#mileszha" x="256" y="194" width="118" height="168"/><rect y="318" width="390" height="62" fill="#A86E28"/><rect y="312" width="390" height="18" rx="4" fill="#C98A3A"/></svg>
+<button class="kor bal" data-megy="varos" aria-label="Vissza a városba"><svg width="28" height="28" aria-hidden="true"><use href="#nyil"/></svg></button><div class="lepes" role="img" aria-label="Harmadik lépés a háromból"><i></i><i></i><i class="on"></i></div></div>
+<div class="lap"><div><h1 tabindex="-1">Te döntesz, polgármester!</h1><p style="margin-top:6px;font-size:18px">A harang még szólhat. Te közben mehetsz a dolgodra.</p></div>
+<button class="gomb sarga" data-megy="varos">Visszamegyek ahhoz, amit csináltam</button><button class="gomb kek" data-megy="posta">Levelet adok fel a postán</button><button class="gomb zold" data-megy="kartya">Odamegyek egy felnőtthöz</button>
+<p class="kicsi">Ha tényleg rosszul vagy, vagy nagy a baj, szólj rögtön egy felnőttnek. <button data-magyaraz="baj" style="background:none;padding:4px 0;text-decoration:underline;text-underline-offset:3px;font-weight:800">Nincs itt felnőtt?</button></p></div>
+</section>
+
+<section class="kep" id="kartya" hidden style="background:#A9D5C6;padding:var(--top) 26px var(--bot);justify-content:space-between;gap:18px">
+<p style="font-size:17px;padding-top:14px">Ha nehéz kimondani, elég, ha ezt megmutatod:</p>
+<h1 tabindex="-1" style="font-size:clamp(36px,11vw,50px);line-height:1.08">Most hangos bennem a harang. Maradj velem egy kicsit!</h1>
+<div style="display:grid;gap:9px"><button class="gomb fo" data-megy="varos">Vissza a városba</button><button class="gomb szoveg" data-magyaraz="baj" style="align-self:center;justify-self:center">Nincs itt felnőtt?</button></div>
+</section>
+
+<style>
+dialog{width:min(440px,calc(100vw - 32px));max-height:84vh;overflow:auto;padding:24px 22px 20px;border:0;border-radius:28px;background:var(--cream);color:var(--ink)}dialog::backdrop{background:rgba(15,52,56,.6)}
+dialog h2{font-size:27px}dialog p{margin-top:10px;font-size:18px;line-height:1.42}dialog .gomb{margin-top:16px}#nevSor{margin-top:16px}#nevSor label{font-size:16px;font-weight:800}#nevSor input{width:100%;margin-top:6px;height:50px;padding:0 14px;border:2px solid #2B7C8C;border-radius:16px;background:#fff;color:var(--ink);font:700 18px Nunito,sans-serif;-webkit-user-select:text;user-select:text}
+#telefon{display:block;margin-top:14px;padding:12px 18px;border-radius:20px;background:#BFDCE6;font-size:18px;font-weight:800;text-decoration:none;text-align:center}#telefon b{display:block;font:800 30px/1.1 'Baloo 2',sans-serif;-webkit-user-select:text;user-select:text}
+</style>
+<dialog id="ablak" aria-labelledby="aCim"><h2 id="aCim"></h2><p id="aSzoveg"></p><a id="telefon" href="tel:116111" hidden>Kék Vonal, ingyenes<b>116-111</b></a><div id="nevSor" hidden><label for="nev">Nálad hogy hívják?</label><input id="nev" maxlength="14" autocomplete="off" autocapitalize="words"></div><button class="gomb kerek" id="aUjra" hidden>Megnézem újra a történetet</button><button class="gomb fo" id="aBezar">Értem</button></dialog>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id), qa = (s, r = document) => [...r.querySelectorAll(s)];
+const KULCS = 'belvaros-v1', NEVEK = { bimbam: 'Bimbam', szusz: 'Szusz', mileszha: 'Mileszha' };
+const alap = { intro: false, kod: {}, lampa: [0, 0, 0], nev: {}, polc: [], riado: 0, fura: 0 };
+let S; try { S = { ...alap, ...JSON.parse(localStorage.getItem(KULCS) || '{}') }; } catch { S = { ...alap }; }
+const ment = () => { try { localStorage.setItem(KULCS, JSON.stringify(S)); } catch {} };
+const mai = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+const nyugodt = matchMedia('(prefers-reduced-motion: reduce)');
+// ami csak futás közben kell
+let R = { kep: 'varos', szint: 3, ok: -1, rszint: 0, db: 0, mod: 'hely', posta: 'ures', level: null, i: 0, irt: '' };
+
+const FURA = ['a macska lesz a polgármester?', 'minden zokni elszökik otthonról?', 'a villamos egyszer csak táncolni kezd?', 'a leves énekelni tanul?', 'holnap minden fordítva lesz?', 'a felhők vattacukorból vannak?', 'a toronyóra visszafelé jár?', 'egy kacsa kér tőlem tanácsot?', 'a párnám is álmodik valamit?', 'a szélmalom elrepül nyaralni?'];
+const MIT = {
+  varos: ['Mit jelent ez a város?', 'A város te vagy belül: a gondolataid, az érzéseid és a tested. A polgármester is te vagy. Vagyis te döntöd el, mit csinálsz, akkor is, ha közben aggódsz.'],
+  torony: ['Mit jelent a harangozás?', 'A toronyőr az aggodalmat jelenti. Az aggodalom azért van, hogy vigyázzon rád, de néha túl sokszor és túl hangosan szól. Ha megmondod, milyen hangos, könnyebb kívülről ránézni.', 'bimbam'],
+  malom: ['Mit jelent a malom?', 'Amikor aggódsz, gyorsabban veszed a levegőt. Ha lassan fújod ki, a tested is lassul egy kicsit. Az aggodalom ettől nem biztos, hogy elmúlik, de könnyebb kivárni.', 'szusz'],
+  posta: ['Mit jelentenek a levelek?', 'A levelek az aggódó gondolatok. Attól, hogy egy gondolat eszedbe jut, még nem biztos, hogy úgy is lesz. Nem kell mindegyikre válaszolnod. Elég eldönteni, mi legyen vele.', 'mileszha'],
+  baj: ['Nincs itt felnőtt?', 'Hívd fel anyát vagy apát. Ha most nem éred el őket, a Kék Vonalnál is van valaki, aki meghallgat, éjjel és nappal.'],
+  nehez: ['Ezt ne egyedül vidd', 'Ez nagyon nehéz lehet. Jó, hogy leírtad. Mutasd meg most rögtön egy felnőttnek, akiben megbízol. Ha nincs ilyen a közelben, a Kék Vonal éjjel-nappal meghallgat.']
+};
+let ablakNev = null;
+const ablak = id => {
+  const [cim, szoveg, nev] = MIT[id]; ablakNev = nev || null;
+  $('aCim').textContent = cim; $('aSzoveg').textContent = szoveg;
+  $('telefon').hidden = id !== 'baj' && id !== 'nehez'; $('aUjra').hidden = id !== 'varos';
+  $('nevSor').hidden = !nev; if (nev) $('nev').value = S.nev[nev] || NEVEK[nev];
+  if (!$('ablak').open) $('ablak').showModal(); $('aBezar').focus();
+};
+const nevez = () => qa('[data-nev]').forEach(e => e.textContent = S.nev[e.dataset.nev] || NEVEK[e.dataset.nev]);
+$('ablak').addEventListener('close', () => { if (ablakNev) { const t = $('nev').value.trim(); S.nev[ablakNev] = t || NEVEK[ablakNev]; ment(); nevez(); if (R.kep === 'posta') posta(); } });
+$('aBezar').onclick = () => $('ablak').close();
+$('aUjra').onclick = () => { $('ablak').close(); R.i = 0; megy('intro'); };
+
+const megy = id => {
+  R.kep = id; qa('.kep').forEach(k => k.hidden = k.id !== id);
+  ({ intro, varos, torony, malom, posta, riado1, dontes: () => { S.riado = Date.now(); ment(); } }[id] || (() => {}))();
+  const h = $(id).querySelector('h1'); if (h) h.focus({ preventScroll: true });
+};
+const riadoIndul = () => { if (Date.now() - S.riado < 12e5) megy('ujra'); else { R.rszint = 0; megy('riado1'); } };
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-megy],[data-riado],[data-magyaraz]'); if (!t) return;
+  if (t.dataset.megy) megy(t.dataset.megy); else if (t.dataset.magyaraz) ablak(t.dataset.magyaraz); else riadoIndul();
+});
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.hot')) { e.preventDefault(); e.target.closest('.hot').dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
+
+// bevezető
+const TORTENET = [['Mindenkiben van egy kis város.', 'Ez itt a tiéd. Most még köd van benne.'], ['Ő itt Bimbam, a toronyőr.', 'Az a dolga, hogy vigyázzon a városra. Ha veszélyt sejt, megkongatja a harangot.'], ['Csakhogy túl sokszor kongat.', 'Olyan ez, mint amikor hangos benned az aggodalom. Bimbam jót akar, csak nem mindig jól méri fel, mekkora a baj.'], ['A polgármester te vagy.', 'Bimbam szólhat, de te döntesz. Nézz körül, ahogy kedved tartja. Nincs sorrend, és nem lehet elrontani.']];
+const intro = () => {
+  qa('#intro [data-i]').forEach(s => s.style.display = +s.dataset.i === R.i ? '' : 'none');
+  const bn = S.nev.bimbam || NEVEK.bimbam; $('iCim').textContent = TORTENET[R.i][0].replaceAll('Bimbam', bn); $('iSzoveg').textContent = TORTENET[R.i][1].replaceAll('Bimbam', bn);
+  $('iPont').innerHTML = TORTENET.map((_, k) => `<i class="${k === R.i ? 'on' : ''}"></i>`).join('');
+  $('iTovabb').textContent = R.i === 3 ? 'Belépek a városba' : 'Tovább'; $('ugrik').hidden = R.i === 3;
+};
+const introVege = () => { S.intro = true; ment(); megy('varos'); };
+$('iTovabb').onclick = () => { if (R.i === 3) introVege(); else { R.i++; intro(); $('iCim').focus({ preventScroll: true }); } };
+$('ugrik').onclick = introVege;
+
+// város
+const KODOK = [['torony', 86, 236, 218, 226, '-90px', 'Egy harangtorony! Odafent mintha mocorogna valaki.'], ['malom', 236, 256, 190, 214, '110px', 'Egy szélmalom. Nagyon lassan forog.'], ['posta', -22, 398, 186, 166, '-110px', 'Egy posta! Meg egy macska a tetőn.'], ['ajto', -18, 588, 184, 126, '-110px', 'Egy kerek ajtó a domboldalban. Vajon mi van mögötte?']];
+const LAMPAK = [[148, 492], [334, 524], [176, 640]];
+const uzen = t => $('uzenet').firstElementChild.textContent = t;
+$('kodok').innerHTML = KODOK.map(k => `<g class="hot felho" role="button" tabindex="0" data-kod="${k[0]}" style="--el:${k[5]}" aria-label="Köd. Koppints, és kiderül, mi van mögötte."><svg x="${k[1]}" y="${k[2]}" width="${k[3]}" height="${k[4]}" viewBox="0 0 200 130" preserveAspectRatio="none"><use href="#kod" width="200" height="130"/></svg></g>`).join('');
+$('lampak').innerHTML = LAMPAK.map((l, i) => `<g class="hot" role="button" tabindex="0" data-lampa="${i}" aria-label="Utcai lámpa"><rect x="${l[0] - 22}" y="${l[1] - 20}" width="44" height="76" fill="transparent"/><circle cx="${l[0]}" cy="${l[1]}" r="19" fill="#FFE58A" class="feny"/><path d="M${l[0]} ${l[1] + 8}V${l[1] + 46}" stroke="#17343A" stroke-width="3.500" stroke-linecap="round"/><circle cx="${l[0]}" cy="${l[1]}" r="8" class="bura" stroke="#17343A" stroke-width="2.500"/></g>`).join('');
+const TITOK = {
+  nap: ['A nap hunyorog egyet.', 'Meleg van itt fent, mondja a nap.', 'A nap ma ráér.'], kacsa: ['Háp! A kacsa arrébb úszik.', 'A kacsa azt mondja, a víz éppen jó.', 'Háp. Most visszafelé úszik.'],
+  daru: ['A daru lassan elfordul.', 'Egy téglát tesznek le. Nem kell sietni.', 'A daru visszafordul.'], villamos: ['Csing-csing! A villamos gurul egy kicsit.', 'A vezető integet.', 'Csing! Végállomás, visszafordulunk.'],
+  macska: ['Miau. A macska nem siet sehová.', 'A macska megmozdítja a farkát.', 'A macska alszik. Majdnem.'], ajto: ['Bentről szerelés hallatszik. Még nem nyílik.', 'A kerék megfordul, de az ajtó zárva marad.', 'Kopp, kopp. Valaki visszakopog.']
+};
+const HOLD = ['A hold pislog egyet.', 'Csend van idefent, mondja a hold.', 'A hold ma is itt marad.'], hanyszor = {};
+const mozdit = { kacsa: n => $('kacsa').style.transform = n % 2 ? 'translateX(-60px)' : '', daru: n => $('daru').style.transform = n % 2 ? 'translateX(34px)' : '', villamos: n => $('villamos').style.transform = n % 2 ? 'translate(-120px,3px)' : '', macska: n => $('farok').style.transform = n % 2 ? 'rotate(-34deg)' : '', ajto: n => $('kerek').style.transform = `rotate(${n * 90}deg)`, nap: n => $('napArc').setAttribute('d', n % 2 ? 'M64 210Q68 206 72 210M84 210Q88 206 92 210M68 224Q78 236 88 224' : 'M64 210H72M84 210H92M70 226Q78 231 86 226') };
+const varos = () => {
+  const o = new Date().getHours(), este = o >= 19 || o < 6; document.body.classList.toggle('este', este);
+  $('koszon').textContent = este ? 'Jó estét, polgármester!' : 'Szia, polgármester!';
+  KODOK.forEach(k => qa(`[data-kod=${k[0]}]`)[0].classList.toggle('el', !!S.kod[k[0]]));
+  qa('[data-kod]').forEach(e => e.setAttribute('tabindex', S.kod[e.dataset.kod] ? -1 : 0));
+  qa('[data-nev-hely]').forEach(e => e.style.opacity = S.kod[e.dataset.nevHely] ? 1 : 0);
+  qa('[data-lampa]').forEach((e, i) => { e.querySelector('.feny').style.opacity = S.lampa[i] ? .6 : 0; e.querySelector('.bura').setAttribute('fill', S.lampa[i] ? '#FFD36B' : '#DCE9E4'); });
+  const hatra = KODOK.filter(k => !S.kod[k[0]]).length;
+  uzen(hatra === 4 ? 'Köd van a városban. Koppints bele!' : hatra ? 'Van még köd. Nézd meg, ha kíváncsi vagy.' : 'Görgess lejjebb is, ott is történik valami.');
+};
+$('terkep').addEventListener('click', e => {
+  const t = e.target.closest('.hot'); if (!t) return; const d = t.dataset;
+  if (d.kod) { S.kod[d.kod] = 1; ment(); varos(); uzen(KODOK.find(k => k[0] === d.kod)[6]); }
+  else if (d.hely) megy(d.hely === 'malom' ? (R.mod = 'hely', 'malom') : d.hely);
+  else if (d.lampa) { S.lampa[d.lampa] = S.lampa[d.lampa] ? 0 : 1; ment(); varos(); uzen(S.lampa.every(Boolean) ? 'Mind a három lámpa ég. Szép ez a város!' : S.lampa[d.lampa] ? 'Felkapcsoltad.' : 'Lekapcsoltad.'); }
+  else if (d.titok) { const n = hanyszor[d.titok] = (hanyszor[d.titok] || 0) + 1; mozdit[d.titok](n); uzen((d.titok === 'nap' && document.body.classList.contains('este') ? HOLD : TITOK[d.titok])[(n - 1) % 3]); }
+});
+
+// harangtorony
+const SZINT = [['Csak motyog valamit.', .72, '4s', 8, 'L30 186', 'L170 186', 'M90 188Q100 194 110 188', 'none', '#FBE7B4'], ['Halkan kongat.', .8, '2.4s', 7, 'L26 176', 'L174 176', 'M90 188Q100 192 110 188', 'none', '#F9D98A'], ['Jól hallatszik. Közben is lehet játszani.', .87, '1.4s', 6, 'L20 152', 'L180 152', 'M90 186Q100 182 110 186Q108 200 100 200Q92 200 90 186Z', '#7E2C18', '#F6C75E'], ['Nagyon kongat. Ettől még te vagy a polgármester.', .93, '.8s', 5, 'L16 134', 'L184 134', 'M88 185Q100 180 112 185Q110 204 100 204Q90 204 88 185Z', '#7E2C18', '#F3A64B'], ['Teljes erőből kongat. Ilyenkor is te döntesz.', 1, '.45s', 4, 'L14 118', 'L186 118', 'M84 184Q100 178 116 184Q114 210 100 210Q86 210 84 184Z', '#7E2C18', '#EE8A5E']];
+const OKOK = [['Egy gondolat', 'A gondolatok néha csapatostul jönnek. A postán szét lehet válogatni őket.'], ['Valami a testemben', 'A harangozás a testet is felkavarja. Ha valami nagyon fáj, vagy nem múlik, szólj egy felnőttnek.'], ['Amit hallottam', 'A toronyőr minden hírt fontosnak tart. Te eldöntheted, kell-e most foglalkozni vele.'], ['Nem tudom', 'Nem baj. Néha a toronyőr sem tudja.']];
+const torony = () => {
+  const s = SZINT[R.szint - 1];
+  $('szintSzoveg').textContent = s[0]; $('bTest').style.transform = `scale(${s[1]})`; $('sapka').style.animationDuration = s[2];
+  $('bP1').setAttribute('r', s[3]); $('bP2').setAttribute('r', s[3]); $('bKar').setAttribute('d', `M80 222V240H68M120 222V240H132M42 160${s[4]}M158 160${s[5]}`); $('bSzaj').setAttribute('d', s[6]); $('bSzaj').setAttribute('fill', s[7]);
+  $('szintek').innerHTML = SZINT.map((x, i) => `<button data-n="${i + 1}" aria-pressed="${i + 1 === R.szint}" aria-label="${i + 1}, ${x[0]}" style="${i + 1 === R.szint ? 'background:' + x[8] : ''}">${i + 1}</button>`).join('');
+  $('okok').innerHTML = OKOK.map((x, i) => `<button data-o="${i}" aria-pressed="${i === R.ok}">${x[0]}</button>`).join('');
+  $('okSzoveg').hidden = R.ok < 0; if (R.ok >= 0) $('okSzoveg').textContent = OKOK[R.ok][1]; $('tMalom').hidden = R.szint < 4;
+};
+$('szintek').onclick = e => { const b = e.target.closest('button'); if (b) { R.szint = +b.dataset.n; torony(); qa('#szintek button')[R.szint - 1].focus({ preventScroll: true }); } };
+$('okok').onclick = e => { const b = e.target.closest('button'); if (b) { R.ok = R.ok === +b.dataset.o ? -1 : +b.dataset.o; torony(); } };
+$('tMalom').onclick = () => { R.mod = 'hely'; megy('malom'); };
+
+// riadó
+const riado1 = () => {
+  $('harangok').innerHTML = ['Csak motyog', 'Halk', 'Jól hallatszik', 'Nagyon hangos', 'Teljes erőből szól'].map((n, i) => `<button data-n="${i + 1}" aria-pressed="${R.rszint === i + 1}"><span><svg width="${22 + i * 7}" height="${22 + i * 7}" aria-hidden="true"><use href="#harang"/></svg></span>${n}</button>`).join('');
+};
+$('harangok').onclick = e => { const b = e.target.closest('button'); if (b) { R.rszint = +b.dataset.n; riado1(); } };
+$('rTovabb').onclick = $('uLelegzet').onclick = () => { R.mod = 'riado'; megy('malom'); };
+
+// szélmalom
+let bent = 0, szog = 12, seb = 60, utolso = 0;
+const CEL = [60, 44, 32, 23, 16, 10];
+const forgat = t => { if (R.kep !== 'malom') return; const dt = Math.min(.05, (t - utolso) / 1000 || 0); utolso = t; seb += (CEL[R.db] - seb) * dt * .6; szog = (szog + seb * dt) % 360; $('lapat').setAttribute('transform', `rotate(${szog.toFixed(2)} 301 176)`); if (!nyugodt.matches) requestAnimationFrame(forgat); };
+const mRajz = utas => {
+  const kesz = R.db >= 5, r = R.mod === 'riado';
+  $('utas').textContent = utas || (kesz ? 'Megvolt az öt lélegzet. A malom már lassan forog.' : 'Tartsd rajta az ujjad, amíg beszívod a levegőt.');
+  $('mPont').innerHTML = [0, 1, 2, 3, 4].map(i => `<i class="${i < R.db ? 'on' : ''}"></i>`).join(''); $('mPont').setAttribute('aria-label', `${R.db} lélegzet az ötből`);
+  $('mTovabb').textContent = r ? (kesz ? 'Most én döntök' : 'Ennyi elég volt') : 'Vissza a városba'; $('mTovabb').classList.toggle('halvany', !kesz);
+  $('mRiado').hidden = r; $('mLepes').style.display = r ? '' : 'none'; $('mBaj').hidden = !r; $('mMit').hidden = r;
+};
+const malom = () => { R.db = 0; bent = 0; seb = 60; utolso = performance.now(); $('lelegzet').classList.remove('be'); mRajz(); if (!nyugodt.matches) requestAnimationFrame(forgat); };
+const be = () => { if (bent) return; bent = Date.now(); $('lelegzet').classList.add('be'); $('utas').textContent = 'Szívd be lassan…'; };
+const ki = () => { if (!bent) return; const ido = Date.now() - bent; bent = 0; $('lelegzet').classList.remove('be'); if (ido < 1500) { mRajz('Lehet lassabban is. Ráérünk.'); return; } R.db = Math.min(5, R.db + 1); mRajz(R.db < 5 ? 'Most fújd ki, még lassabban…' : ''); };
+const L = $('lelegzet'); L.addEventListener('pointerdown', e => { e.preventDefault(); try { L.setPointerCapture(e.pointerId); } catch {} be(); }); ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(x => L.addEventListener(x, ki)); L.addEventListener('contextmenu', e => e.preventDefault());
+L.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) be(); } }); L.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') ki(); });
+$('mTovabb').onclick = () => megy(R.mod === 'riado' ? 'dontes' : 'varos');
+
+// posta
+const sima = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const NEHEZ = /nem akarok (tobbet |tovabb )?elni|meg akarok halni|meghalnek|megol(om|nem|jem) magam|ongyilk|bant(ani|om|anam|sam)( meg)? magam|magam(at)? bant|megvag(om|nam) magam|jobb lenne nelkulem|barcsak ne (elnek|leteznek)|el akarok tunni|bantanak|bant engem|megver(nek)?( engem)?\b|hozzam nyul/;
+const pUzen = t => $('pSzoveg').textContent = t;
+const posta = szoveg => {
+  const p = R.posta, nyithato = S.polc.filter(l => l.nap < mai()).length;
+  $('pUres').hidden = p !== 'ures'; $('pUres').style.display = p === 'ures' ? 'grid' : 'none'; $('pValogat').hidden = p !== 'valogat'; $('pIras').style.display = p === 'ir' ? 'grid' : 'none'; $('pIras').hidden = p !== 'ir'; $('pNehez').style.display = p === 'nehez' ? 'grid' : 'none'; $('pNehez').hidden = p !== 'nehez';
+  $('level').hidden = !(R.level && (p === 'valogat' || p === 'nehez')); $('level').classList.remove('megy'); $('level').lastElementChild.textContent = R.level ? R.level.t : '';
+  $('pCim').textContent = p === 'valogat' ? 'Mi legyen a levéllel?' : p === 'ir' ? 'Saját levél' : p === 'nehez' ? 'Ezt ne egyedül vidd' : 'Posta';
+  $('pPolc').hidden = !nyithato; $('pPolc').textContent = nyithato === 1 ? 'Egy levél vár a polcon' : `${nyithato} levél vár a polcon`;
+  const n = S.nev.mileszha || NEVEK.mileszha;
+  pUzen(szoveg || { ures: `Ő itt ${n}, a postás. Egész nap „Mi lesz, ha…” kezdetű leveleket hord.`, valogat: 'Nem kell válaszolnod rá. Elég eldönteni, hová való.', ir: 'Írd le röviden. Nem baj, ha furán hangzik.', nehez: 'Ez a levél nem a polcra való. Mutasd meg most egy felnőttnek, akiben megbízol.' }[p]);
+};
+$('pHoz').onclick = () => { R.level = { t: FURA[S.fura % FURA.length] }; S.fura++; ment(); R.posta = 'valogat'; posta(); };
+$('pIr').onclick = () => { R.posta = 'ir'; $('sajat').value = R.irt; posta(); };
+$('sajat').oninput = e => R.irt = e.target.value;
+$('pMegse').onclick = () => { R.irt = ''; R.posta = 'ures'; posta(); };
+$('pFelad').onclick = () => {
+  const t = $('sajat').value.trim(); if (!t) { pUzen('Még üres a papír. Írj rá valamit, vagy hagyd máskorra.'); return; }
+  R.irt = ''; $('sajat').blur(); const nehez = NEHEZ.test(sima(t)); R.level = { t: nehez || /[?!.…]$/.test(t) ? t : t + '?' };
+  if (nehez) { R.posta = 'nehez'; posta(); ablak('nehez'); } else { R.posta = 'valogat'; posta(); }
+};
+$('pPolc').onclick = () => { const i = S.polc.findIndex(l => l.nap < mai()); if (i < 0) return; R.level = S.polc.splice(i, 1)[0]; ment(); R.posta = 'valogat'; posta('Ez tegnapról vagy régebbről maradt. Kell még?'); };
+$('pBaj').onclick = () => ablak('nehez');
+$('pMutattam').onclick = () => { R.level = null; R.posta = 'ures'; posta('Jól tetted. Ez bátor dolog volt.'); };
+const HOVA = { ma: 'Rendben. Elég egyetlen kis lépés, a többi ráér.', holnap: 'Felkerült a polcra. Holnap megnézheted, kell-e még.', felnott: 'Ezt nem neked kell megoldanod. Elmondhatod valakinek, ha szeretnéd.', gondolat: 'Papírhajó lett belőle, és elúszott a folyón. Ha visszajön, az sem baj.' };
+let megyEl = false;
+$('pValogat').onclick = e => {
+  const b = e.target.closest('[data-hova]'); if (!b || megyEl) return; const h = b.dataset.hova; megyEl = true;
+  if (h === 'holnap') { S.polc.push({ t: R.level.t, nap: mai() }); S.polc = S.polc.slice(-30); ment(); }
+  $('level').classList.add('megy'); setTimeout(() => { megyEl = false; R.level = null; R.posta = 'ures'; posta(HOVA[h]); }, nyugodt.matches ? 0 : 460);
+};
+
+// indulás
+const indul = d => {
+  if (d && d.R) R = { ...R, ...d.R }; nevez(); posta();
+  if (R.level && R.posta !== 'ures') posta(); if (R.irt) $('sajat').value = R.irt;
+  megy(d && d.R ? R.kep : S.intro ? 'varos' : 'intro');
+};
+window.claude?.hot?.snapshot?.(() => ({ R }));
+if (window.claude?.hot?.ready) window.claude.hot.ready(indul); else indul(window.claude?.hot?.data ?? {});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+document.addEventListener('visibilitychange', () => { if (!document.hidden && R.kep === 'varos') varos(); });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "Belváros",
+  "short_name": "Belváros",
+  "lang": "hu",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#BFE3DD",
+  "theme_color": "#BFE3DD",
+  "icons": [
+    { "src": "ikon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
